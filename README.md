@@ -9,9 +9,9 @@
 
 Accept mobile wallet and InstaPay payments on your WHMCS invoices, confirmed automatically.
 
-![WHMCS 8.0+](https://img.shields.io/badge/WHMCS-8.0%2B-1F2430)
-![PHP 7.2 to 8.3](https://img.shields.io/badge/PHP-7.2%20to%208.3-1F2430)
-[![License: MIT](https://img.shields.io/badge/License-MIT-F2B824)](LICENSE)
+![WHMCS 8.0+](.github/assets/badge-whmcs.svg)
+![PHP 7.2 to 8.3](.github/assets/badge-php.svg)
+[![License: MIT](.github/assets/badge-license.svg)](LICENSE)
 
 [Wslet](https://wslet.com) · [العربية](README.ar.md) · [Changelog](CHANGELOG.md)
 
