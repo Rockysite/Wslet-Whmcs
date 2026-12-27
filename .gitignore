@@ -1,0 +1,7 @@
+/modules/gateways/wslet/local.php
+*.log
+*.zip
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

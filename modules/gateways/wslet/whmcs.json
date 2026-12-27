@@ -1,0 +1,31 @@
+{
+    "schema": "1.0",
+    "type": "whmcs-gateways",
+    "name": "wslet",
+    "license": "MIT",
+    "category": "gateway",
+    "description": {
+        "name": "Wslet",
+        "tagline": "Accept mobile wallet and InstaPay payments, confirmed automatically.",
+        "long": "Clients pay their WHMCS invoices from a mobile wallet or InstaPay on the hosted Wslet payment page. Each payment is confirmed with Wslet and recorded on its invoice once.",
+        "features": [
+            "Automatic confirmation on return, by signed webhook and by cron",
+            "Conversion from the invoice currency to the store currency",
+            "Test mode for chosen clients",
+            "English and Arabic client texts"
+        ]
+    },
+    "logo": {
+        "filename": "logo.png"
+    },
+    "support": {
+        "homepage": "https://wslet.com/",
+        "docs_url": "https://github.com/Rockysite/Wslet-Whmcs"
+    },
+    "authors": [
+        {
+            "name": "Wslet",
+            "homepage": "https://wslet.com/"
+        }
+    ]
+}
