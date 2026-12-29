@@ -235,6 +235,8 @@ final class Recorder
                 'Payment ' . $row->pay_id . ' is on invoice ' . $row->invoice_id . ', but WHMCS was interrupted while adding it. Check that the invoice is paid and its services are active.',
                 Billing::invoiceOwner((int) $row->invoice_id)
             );
+        } elseif ($this->settings->acceptsOrders()) {
+            Orders::acceptPaid((int) $row->invoice_id);
         }
 
         return self::RECORDED;

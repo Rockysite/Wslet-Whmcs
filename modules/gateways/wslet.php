@@ -61,6 +61,11 @@ function wslet_config()
             'Default' => '',
             'Description' => 'Starts with whsec_. Use this address for the webhook endpoint in Wslet:<br><code>' . $callback . '</code>',
         ],
+        'acceptOrders' => [
+            'FriendlyName' => 'Accept paid orders',
+            'Type' => 'yesno',
+            'Description' => 'Accept the order by itself when its invoice is paid with Wslet and everything in it is active. When this is off, you accept each order yourself.',
+        ],
         'testMode' => [
             'FriendlyName' => 'Test mode',
             'Type' => 'yesno',

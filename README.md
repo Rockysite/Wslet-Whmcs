@@ -27,6 +27,7 @@ Your client presses pay on a WHMCS invoice, sends the money from a wallet or Ins
 - **Three ways to confirm.** The return to your site, a signed webhook, and the WHMCS cron. If one is missed, the next one picks the payment up.
 - **Recorded once.** All three use the same path, and a payment is added to its invoice one time only.
 - **Any invoice currency.** Wslet converts the amount to your store currency when the payment is created, and the amount stays fixed for that payment.
+- **Orders accepted for you, if you want.** One setting accepts an order once it is paid and active. It is off until you turn it on.
 - **Test mode.** Try the whole flow with chosen clients and no real money.
 - **English and Arabic** for your clients.
 - **Private.** Your client's name, email and phone are not sent to Wslet.
@@ -81,6 +82,7 @@ Test and live have separate keys and separate secrets.
 | Store currency | The currency of your Wslet store, such as `EGP` |
 | Live API key | Starts with `wslet_sk_live_` |
 | Live webhook secret | Starts with `whsec_` |
+| Accept paid orders | Off by default. See [Accepting orders](#accepting-orders) |
 | Test mode | On while you are testing |
 | Test API key | Starts with `wslet_sk_test_` |
 | Test webhook secret | Starts with `whsec_` |
@@ -108,6 +110,19 @@ Leave **Convert To For Processing** set to *None*. Wslet does the conversion.
 5. The page shows the payment as received. Press the button to return, and the invoice is paid.
 
 To check the webhook and the cron, repeat the steps and close the payment page before you return.
+
+## Accepting orders
+
+In WHMCS, paying an order and accepting it are two separate things. A new order stays **Pending** until an admin accepts it, even when its invoice is paid and its service is running. This gives you a chance to look at the order first.
+
+If you do not need that step, turn on **Accept paid orders** in the gateway settings. When a client pays with Wslet, the order changes from Pending to Active by itself.
+
+- An order is accepted only when its invoice is paid and WHMCS has set up everything in it.
+- If something in the order is not set up yet, the order stays Pending. The Activity Log names the item, so you can check it and accept the order yourself.
+- Orders that WHMCS marked as fraud, canceled orders, and orders paid with another gateway are not touched.
+- It works from the moment you turn it on. Accept older orders yourself.
+
+The setting works in test mode too, so you can try it first.
 
 ## How it works
 
@@ -162,6 +177,8 @@ Open the **Gateway Log** in WHMCS first. Every refusal is there with its reason 
 | `currency_mismatch` | Set **Store currency** to the currency of your Wslet store |
 | `rate_unavailable` | There is no live rate for the invoice currency right now. Try again later |
 | `reference_already_paid` | Wslet already received money for this invoice. Check it before the client pays again |
+
+If an order is paid but still Pending, see [Accepting orders](#accepting-orders).
 
 If the pay button is missing in test mode, add the client ID to **Test clients**.
 

@@ -8,7 +8,7 @@ final class Settings
 {
     const MODULE = 'wslet';
     const NAME = 'Wslet';
-    const VERSION = '1.0.0';
+    const VERSION = '1.1.0';
     const API_URL = 'https://wslet.com/api/v1';
 
     const LIVE = 'live';
@@ -50,6 +50,12 @@ final class Settings
     public function testMode(): bool
     {
         return in_array($this->text('testMode'), ['on', '1', 'yes'], true);
+    }
+
+    /** Off until the merchant turns it on. */
+    public function acceptsOrders(): bool
+    {
+        return in_array($this->text('acceptOrders'), ['on', '1', 'yes'], true);
     }
 
     /** The API key of a mode, or an empty string when it is missing or belongs to the other mode. */

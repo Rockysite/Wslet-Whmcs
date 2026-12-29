@@ -2,6 +2,10 @@
 
 All notable changes to this module are listed here. Versions follow [Semantic Versioning](https://semver.org).
 
+## [1.1.0] - 2026-12-29
+
+- New setting, off by default: accept an order by itself when its invoice is paid with Wslet and everything in it is active
+
 ## [1.0.0] - 2026-12-27
 
 First release.
@@ -13,4 +17,5 @@ First release.
 - English and Arabic client texts
 - Gateway Log entries and admin emails for payments that need a decision
 
+[1.1.0]: https://github.com/Rockysite/Wslet-Whmcs
 [1.0.0]: https://github.com/Rockysite/Wslet-Whmcs

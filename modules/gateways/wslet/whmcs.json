@@ -11,6 +11,7 @@
         "features": [
             "Automatic confirmation on return, by signed webhook and by cron",
             "Conversion from the invoice currency to the store currency",
+            "Optional: paid orders accepted automatically",
             "Test mode for chosen clients",
             "English and Arabic client texts"
         ]
