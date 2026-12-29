@@ -52,7 +52,6 @@ final class Settings
         return in_array($this->text('testMode'), ['on', '1', 'yes'], true);
     }
 
-    /** Off until the merchant turns it on. */
     public function acceptsOrders(): bool
     {
         return in_array($this->text('acceptOrders'), ['on', '1', 'yes'], true);

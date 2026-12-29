@@ -4,7 +4,7 @@ All notable changes to this module are listed here. Versions follow [Semantic Ve
 
 ## [1.1.0] - 2026-12-29
 
-- New setting, off by default: accept an order by itself when its invoice is paid with Wslet and everything in it is active
+- New setting, off by default: accept an order by itself when its invoice is paid with Wslet and nothing in it is still pending
 
 ## [1.0.0] - 2026-12-27
 

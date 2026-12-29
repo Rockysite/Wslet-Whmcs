@@ -27,7 +27,7 @@ Your client presses pay on a WHMCS invoice, sends the money from a wallet or Ins
 - **Three ways to confirm.** The return to your site, a signed webhook, and the WHMCS cron. If one is missed, the next one picks the payment up.
 - **Recorded once.** All three use the same path, and a payment is added to its invoice one time only.
 - **Any invoice currency.** Wslet converts the amount to your store currency when the payment is created, and the amount stays fixed for that payment.
-- **Orders accepted for you, if you want.** One setting accepts an order once it is paid and active. It is off until you turn it on.
+- **Orders accepted for you, if you want.** One setting accepts an order once it is paid and set up. It is off until you turn it on.
 - **Test mode.** Try the whole flow with chosen clients and no real money.
 - **English and Arabic** for your clients.
 - **Private.** Your client's name, email and phone are not sent to Wslet.
@@ -117,7 +117,8 @@ In WHMCS, paying an order and accepting it are two separate things. A new order 
 
 If you do not need that step, turn on **Accept paid orders** in the gateway settings. When a client pays with Wslet, the order changes from Pending to Active by itself.
 
-- An order is accepted only when its invoice is paid and WHMCS has set up everything in it.
+- An order is accepted only when its invoice is paid and nothing in it is still pending.
+- A domain that WHMCS already sent to the registrar does not hold the order.
 - If something in the order is not set up yet, the order stays Pending. The Activity Log names the item, so you can check it and accept the order yourself.
 - Orders that WHMCS marked as fraud, canceled orders, and orders paid with another gateway are not touched.
 - It works from the moment you turn it on. Accept older orders yourself.
